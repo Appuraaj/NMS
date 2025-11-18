@@ -1,0 +1,219 @@
+{
+  "dashboard": {
+    "title": "Open5GS 5G Core Monitoring",
+    "tags": ["5g", "open5gs", "core-network"],
+    "timezone": "browser",
+    "schemaVersion": 27,
+    "version": 1,
+    "refresh": "10s",
+    "panels": [
+      {
+        "id": 1,
+        "title": "Active UEs",
+        "type": "stat",
+        "gridPos": {"h": 8, "w": 6, "x": 0, "y": 0},
+        "targets": [
+          {
+            "expr": "sum(open5gs_active_ues)",
+            "legendFormat": "Active UEs",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": {"mode": "thresholds"},
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {"value": 0, "color": "green"},
+                {"value": 100, "color": "yellow"},
+                {"value": 500, "color": "red"}
+              ]
+            },
+            "unit": "short"
+          }
+        }
+      },
+      {
+        "id": 2,
+        "title": "Active Sessions",
+        "type": "stat",
+        "gridPos": {"h": 8, "w": 6, "x": 6, "y": 0},
+        "targets": [
+          {
+            "expr": "sum(open5gs_active_sessions)",
+            "legendFormat": "Active Sessions",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": {"mode": "thresholds"},
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {"value": 0, "color": "green"},
+                {"value": 100, "color": "yellow"},
+                {"value": 500, "color": "red"}
+              ]
+            },
+            "unit": "short"
+          }
+        }
+      },
+      {
+        "id": 3,
+        "title": "CPU Usage by Component",
+        "type": "graph",
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+        "targets": [
+          {
+            "expr": "open5gs_cpu_usage_percent{component=\"amf\"}",
+            "legendFormat": "AMF",
+            "refId": "A"
+          },
+          {
+            "expr": "open5gs_cpu_usage_percent{component=\"smf\"}",
+            "legendFormat": "SMF",
+            "refId": "B"
+          },
+          {
+            "expr": "open5gs_cpu_usage_percent{component=\"upf\"}",
+            "legendFormat": "UPF",
+            "refId": "C"
+          },
+          {
+            "expr": "open5gs_cpu_usage_percent{component=\"nrf\"}",
+            "legendFormat": "NRF",
+            "refId": "D"
+          }
+        ],
+        "yaxes": [
+          {
+            "label": "CPU Usage (%)",
+            "format": "percent",
+            "min": 0,
+            "max": 100
+          },
+          {
+            "format": "short",
+            "show": false
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Memory Usage by Component",
+        "type": "graph",
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+        "targets": [
+          {
+            "expr": "open5gs_memory_usage_bytes{component=\"amf\"}",
+            "legendFormat": "AMF",
+            "refId": "A"
+          },
+          {
+            "expr": "open5gs_memory_usage_bytes{component=\"smf\"}",
+            "legendFormat": "SMF",
+            "refId": "B"
+          },
+          {
+            "expr": "open5gs_memory_usage_bytes{component=\"upf\"}",
+            "legendFormat": "UPF",
+            "refId": "C"
+          },
+          {
+            "expr": "open5gs_memory_usage_bytes{component=\"nrf\"}",
+            "legendFormat": "NRF",
+            "refId": "D"
+          }
+        ],
+        "yaxes": [
+          {
+            "label": "Memory Usage",
+            "format": "bytes",
+            "min": 0
+          },
+          {
+            "format": "short",
+            "show": false
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "title": "Data Throughput",
+        "type": "graph",
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8},
+        "targets": [
+          {
+            "expr": "open5gs_throughput_bps{direction=\"uplink\"}",
+            "legendFormat": "Uplink - {{component}}",
+            "refId": "A"
+          },
+          {
+            "expr": "open5gs_throughput_bps{direction=\"downlink\"}",
+            "legendFormat": "Downlink - {{component}}",
+            "refId": "B"
+          }
+        ],
+        "yaxes": [
+          {
+            "label": "Throughput",
+            "format": "bps",
+            "min": 0
+          },
+          {
+            "format": "short",
+            "show": false
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "title": "Active UEs by Component",
+        "type": "bargauge",
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 16},
+        "targets": [
+          {
+            "expr": "open5gs_active_ues",
+            "legendFormat": "{{component}}",
+            "refId": "A"
+          }
+        ],
+        "options": {
+          "orientation": "horizontal",
+          "displayMode": "gradient"
+        }
+      },
+      {
+        "id": 7,
+        "title": "Active Sessions by Component",
+        "type": "bargauge",
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 16},
+        "targets": [
+          {
+            "expr": "open5gs_active_sessions",
+            "legendFormat": "{{component}}",
+            "refId": "A"
+          }
+        ],
+        "options": {
+          "orientation": "horizontal",
+          "displayMode": "gradient"
+        }
+      }
+    ],
+    "time": {
+      "from": "now-1h",
+      "to": "now"
+    },
+    "timepicker": {
+      "refresh_intervals": ["5s", "10s", "30s", "1m", "5m", "15m", "30m", "1h", "2h", "1d"]
+    }
+  }
+}
+
+
+
+

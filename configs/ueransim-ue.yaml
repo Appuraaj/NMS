@@ -1,0 +1,54 @@
+#
+# UERANSIM UE Configuration
+# 5G User Equipment Simulator
+#
+
+# IMSI: International Mobile Subscriber Identity
+# PLMN: Public Land Mobile Network (MCC + MNC)
+# IMSI format: <MCC><MNC><MSIN>
+# Example: 001010000000001
+supi: 'imsi-001010000000001'  # Subscriber Permanent Identifier
+
+# Authentication key (K) - 32 hex characters
+# This must match the key in Open5GS subscriber database
+key: '465B5CE8B199B49FAA5F0A2EE238A6BC'
+
+# Operator key (OP or OPc) - 32 hex characters
+op: 'E8ED289DEBA952E4283B54E88E6183CA'
+
+# Operator variant algorithm configuration key (OPc)
+# Leave empty if using OP
+opc: ''
+
+# APN: Access Point Name
+apn: 'internet'
+
+# Routes for UE (optional)
+routes: []
+
+# S-NSSAI: Single Network Slice Selection Assistance Information
+slices:
+  - sst: 1
+    sd: 0x000001
+
+# Default S-NSSAI
+default-slice:
+  sst: 1
+  sd: 0x000001
+
+# AMF selection (optional)
+# If not specified, UE will use AMF selection from gNB
+# amf: 8000
+
+# gNB search list (optional)
+gnbSearchList: []
+
+# Initial registration settings
+initialRegistration: true
+
+# Periodic registration update timer (seconds)
+periodicRegistrationUpdateTimer: 60
+
+
+
+

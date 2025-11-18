@@ -1,0 +1,60 @@
+# Prometheus configuration for Open5GS monitoring
+global:
+  scrape_interval: 30s
+  evaluation_interval: 30s
+  external_labels:
+    cluster: '5g-core'
+    environment: 'lab'
+
+# Scrape configurations
+scrape_configs:
+  # Scrape Open5GS SNMP monitor
+  - job_name: 'open5gs-monitor'
+    static_configs:
+      - targets: ['localhost:9091']
+        labels:
+          service: 'open5gs-monitor'
+
+  # Scrape Open5GS components directly (if they expose metrics)
+  - job_name: 'open5gs-amf'
+    static_configs:
+      - targets: ['localhost:7777']
+        labels:
+          component: 'amf'
+          service: 'open5gs'
+
+  - job_name: 'open5gs-smf'
+    static_configs:
+      - targets: ['localhost:7777']
+        labels:
+          component: 'smf'
+          service: 'open5gs'
+
+  - job_name: 'open5gs-upf'
+    static_configs:
+      - targets: ['localhost:7777']
+        labels:
+          component: 'upf'
+          service: 'open5gs'
+
+  # Scrape SNMP exporter (if using snmp_exporter)
+  - job_name: 'snmp'
+    static_configs:
+      - targets: ['localhost:9116']
+        labels:
+          service: 'snmp-exporter'
+    # Uncomment if using snmp_exporter
+    # metrics_path: /snmp
+    # params:
+    #   module: [open5gs]
+
+  # Node exporter for system metrics
+  - job_name: 'node-exporter'
+    static_configs:
+      - targets: ['localhost:9100']
+        labels:
+          service: 'node-exporter'
+
+
+
+

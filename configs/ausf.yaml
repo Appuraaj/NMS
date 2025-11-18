@@ -1,0 +1,30 @@
+#
+# Open5GS AUSF Configuration
+# Authentication Server Function
+#
+
+logger:
+  file: /var/log/open5gs/ausf.log
+
+ausf:
+  sbi:
+    - addr: 127.0.0.8
+      port: 7777
+  pid: /var/run/open5gs/ausf.pid
+
+nrf:
+  sbi:
+    - addr: 127.0.0.10
+      port: 7777
+
+parameter:
+  max: 1024
+
+max:
+  pool: 1024
+
+db_uri: mongodb://localhost/open5gs
+
+
+
+

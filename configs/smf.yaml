@@ -1,0 +1,59 @@
+#
+# Open5GS SMF Configuration
+# Session Management Function
+#
+
+logger:
+  file: /var/log/open5gs/smf.log
+
+smf:
+  sbi:
+    - addr: 127.0.0.4
+      port: 7777
+  pfcp:
+    - addr: 127.0.0.4
+  gtpc:
+    - addr: 127.0.0.4
+  dns:
+    - 8.8.8.8
+    - 8.8.4.4
+  pid: /var/run/open5gs/smf.pid
+
+subnet:
+  - addr: 10.45.0.1/16
+
+dnn:
+  - dnn: internet
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+
+nrf:
+  sbi:
+    - addr: 127.0.0.10
+      port: 7777
+
+upf:
+  pfcp:
+    - addr: 127.0.0.7
+
+parameter:
+  max: 1024
+  session: 10000
+
+max:
+  session: 10000
+
+time:
+  t3502: 720s
+  t3512: 3600s
+  t3550: 6s
+  t3560: 6s
+  t3570: 6s
+  t3589: 6s
+
+db_uri: mongodb://localhost/open5gs
+
+
+
+

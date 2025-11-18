@@ -1,0 +1,481 @@
+module open5gs-config {
+    namespace "urn:ietf:params:xml:ns:yang:open5gs-config";
+    prefix "open5gs";
+
+    organization "Open5GS Project";
+    contact "admin@open5gs.org";
+    description "YANG data model for Open5GS 5G Core Network configuration";
+
+    revision 2024-01-01 {
+        description "Initial version for 5G Core Management";
+    }
+
+    // Subscriber configuration
+    container subscribers {
+        description "5G Core subscriber database";
+        list subscriber {
+            key "imsi";
+            description "Subscriber entry";
+
+            leaf imsi {
+                type string {
+                    pattern '[0-9]{15}';
+                }
+                description "International Mobile Subscriber Identity (15 digits)";
+                mandatory true;
+            }
+
+            leaf msisdn {
+                type string {
+                    pattern '[0-9]{1,15}';
+                }
+                description "Mobile Station International Subscriber Directory Number";
+            }
+
+            leaf opc {
+                type string;
+                description "Operator variant algorithm configuration key";
+            }
+
+            leaf op {
+                type string;
+                description "Operator key";
+            }
+
+            leaf key {
+                type string;
+                description "Authentication key (K)";
+            }
+
+            leaf ambr-uplink {
+                type uint64;
+                units "bps";
+                default 1000000000;
+                description "Aggregate Maximum Bit Rate (uplink)";
+            }
+
+            leaf ambr-downlink {
+                type uint64;
+                units "bps";
+                default 2000000000;
+                description "Aggregate Maximum Bit Rate (downlink)";
+            }
+
+            leaf slice-sst {
+                type uint8 {
+                    range "0..255";
+                }
+                default 1;
+                description "Slice/Service Type";
+            }
+
+            leaf slice-sd {
+                type string {
+                    pattern '[0-9A-Fa-f]{6}';
+                }
+                default "000001";
+                description "Slice Differentiator (hex string)";
+            }
+
+            leaf default-session-type {
+                type enumeration {
+                    enum "IPv4";
+                    enum "IPv6";
+                    enum "IPv4v6";
+                }
+                default "IPv4";
+                description "Default session type";
+            }
+
+            leaf apn {
+                type string;
+                default "internet";
+                description "Access Point Name";
+            }
+
+            leaf qos-profile {
+                type uint8 {
+                    range "1..9";
+                }
+                default 9;
+                description "QoS Profile identifier";
+            }
+
+            leaf session-ambr-uplink {
+                type uint64;
+                units "bps";
+                default 1000000000;
+                description "Session AMBR (uplink)";
+            }
+
+            leaf session-ambr-downlink {
+                type uint64;
+                units "bps";
+                default 2000000000;
+                description "Session AMBR (downlink)";
+            }
+
+            // Location information
+            container location {
+                description "UE location information";
+                presence "Location information available";
+                
+                leaf tai {
+                    type string;
+                    description "Tracking Area Identity (PLMN-TAC)";
+                }
+                
+                leaf plmn {
+                    type string;
+                    description "Public Land Mobile Network (MCC-MNC)";
+                }
+                
+                leaf tac {
+                    type uint32;
+                    description "Tracking Area Code";
+                }
+                
+                leaf cell-id {
+                    type string;
+                    description "Cell ID (gNB ID + Cell ID)";
+                }
+                
+                leaf gnb-id {
+                    type string;
+                    description "gNodeB ID";
+                }
+                
+                leaf registration-status {
+                    type enumeration {
+                        enum "registered";
+                        enum "deregistered";
+                        enum "idle";
+                        enum "unknown";
+                    }
+                    default "unknown";
+                    description "Registration status";
+                }
+                
+                leaf last-update {
+                    type string;
+                    description "Last location update timestamp (ISO 8601)";
+                }
+            }
+        }
+    }
+
+    // AMF configuration
+    container amf {
+        description "AMF (Access and Mobility Management Function) configuration";
+
+        leaf sbi-server-address {
+            type string;
+            default "127.0.0.5";
+            description "SBI server bind address";
+        }
+
+        leaf sbi-server-port {
+            type uint16;
+            default 7777;
+            description "SBI server port";
+        }
+
+        leaf ngap-address {
+            type string;
+            default "127.0.0.5";
+            description "NGAP bind address";
+        }
+
+        leaf ngap-port {
+            type uint16;
+            default 38412;
+            description "NGAP port";
+        }
+
+        leaf guami-mcc {
+            type string {
+                pattern '[0-9]{3}';
+            }
+            default "001";
+            description "Mobile Country Code";
+        }
+
+        leaf guami-mnc {
+            type string {
+                pattern '[0-9]{2,3}';
+            }
+            default "01";
+            description "Mobile Network Code";
+        }
+
+        leaf guami-region-id {
+            type uint8;
+            default 2;
+            description "GUAMI region ID";
+        }
+
+        leaf guami-set-id {
+            type uint8;
+            default 1;
+            description "GUAMI set ID";
+        }
+
+        leaf amf-pointer {
+            type uint8;
+          default 0;
+            description "AMF pointer";
+        }
+
+        leaf nrf-uri {
+            type string;
+            default "http://127.0.0.10:7777";
+            description "NRF service URI";
+        }
+
+        leaf max-ues {
+            type uint32;
+            default 1024;
+            description "Maximum number of UEs";
+        }
+    }
+
+    // SMF configuration
+    container smf {
+        description "SMF (Session Management Function) configuration";
+
+        leaf sbi-server-address {
+            type string;
+            default "127.0.0.4";
+            description "SBI server bind address";
+        }
+
+        leaf sbi-server-port {
+            type uint16;
+            default 7777;
+            description "SBI server port";
+        }
+
+        leaf pfcp-address {
+            type string;
+            default "127.0.0.4";
+            description "PFCP bind address";
+        }
+
+        leaf pfcp-port {
+            type uint16;
+            default 8805;
+            description "PFCP port";
+        }
+
+        leaf gtpc-address {
+            type string;
+            default "127.0.0.4";
+            description "GTP-C bind address";
+        }
+
+        leaf gtpc-port {
+            type uint16;
+            default 2123;
+            description "GTP-C port";
+        }
+
+        leaf nrf-uri {
+            type string;
+            default "http://127.0.0.10:7777";
+            description "NRF service URI";
+        }
+
+        leaf upf-address {
+            type string;
+            default "127.0.0.7";
+            description "UPF PFCP address";
+        }
+
+        leaf dns-ipv4-primary {
+            type string;
+            default "8.8.8.8";
+            description "Primary DNS server (IPv4)";
+        }
+
+        leaf dns-ipv4-secondary {
+            type string;
+            default "8.8.4.4";
+            description "Secondary DNS server (IPv4)";
+        }
+
+        leaf session-max {
+            type uint32;
+            default 10000;
+            description "Maximum number of sessions";
+        }
+
+        leaf-list dnn {
+            type string;
+            description "Data Network Name list";
+        }
+    }
+
+    // UPF configuration
+    container upf {
+        description "UPF (User Plane Function) configuration";
+
+        leaf sbi-server-address {
+            type string;
+            default "127.0.0.7";
+            description "SBI server bind address";
+        }
+
+        leaf sbi-server-port {
+            type uint16;
+            default 7777;
+            description "SBI server port";
+        }
+
+        leaf pfcp-address {
+            type string;
+            default "127.0.0.7";
+            description "PFCP bind address";
+        }
+
+        leaf pfcp-port {
+            type uint16;
+            default 8805;
+            description "PFCP port";
+        }
+
+        leaf gtpu-address {
+            type string;
+            default "127.0.0.7";
+            description "GTP-U bind address";
+        }
+
+        leaf gtpu-port {
+            type uint16;
+            default 2152;
+            description "GTP-U port";
+        }
+
+        leaf subnet {
+            type string;
+            default "10.45.0.1/16";
+            description "UE subnet";
+        }
+
+        leaf nrf-uri {
+            type string;
+            default "http://127.0.0.10:7777";
+            description "NRF service URI";
+        }
+
+        leaf max-sessions {
+            type uint32;
+            default 10000;
+            description "Maximum number of sessions";
+        }
+    }
+
+    // Network slice configuration
+    container network-slices {
+        description "5G Network Slice configuration";
+        list slice {
+            key "sst sd";
+            description "Network slice entry";
+
+            leaf sst {
+                type uint8 {
+                    range "0..255";
+                }
+                description "Slice/Service Type";
+            }
+
+            leaf sd {
+                type string {
+                    pattern '[0-9A-Fa-f]{6}';
+                }
+                description "Slice Differentiator";
+            }
+
+            leaf default-indicator {
+                type boolean;
+                default false;
+                description "Default slice indicator";
+            }
+
+            leaf session-type {
+                type enumeration {
+                    enum "IPv4";
+                    enum "IPv6";
+                    enum "IPv4v6";
+                    enum "Ethernet";
+                }
+                default "IPv4";
+                description "Session type for this slice";
+            }
+        }
+    }
+
+    // Data plan configuration
+    container data-plans {
+        description "Data plan configuration";
+        list data-plan {
+            key "name";
+            description "Data plan entry";
+
+            leaf name {
+                type string;
+                description "Data plan name";
+            }
+
+            leaf quota {
+                type uint64;
+                units "bytes";
+                description "Data quota in bytes";
+            }
+
+            leaf qos-profile {
+                type uint8 {
+                    range "1..9";
+                }
+                default 9;
+                description "QoS profile";
+            }
+        }
+    }
+
+    // Monitoring configuration
+    container monitoring {
+        description "Monitoring and observability configuration";
+
+        leaf snmp-enabled {
+            type boolean;
+            default true;
+            description "Enable SNMP monitoring";
+        }
+
+        leaf snmp-port {
+            type uint16;
+            default 161;
+            description "SNMP port";
+        }
+
+        leaf prometheus-enabled {
+            type boolean;
+            default true;
+            description "Enable Prometheus metrics";
+        }
+
+        leaf prometheus-port {
+            type uint16;
+            default 9090;
+            description "Prometheus metrics port";
+        }
+
+        leaf metrics-interval {
+            type uint16;
+            units "seconds";
+            default 30;
+            description "Metrics collection interval";
+        }
+    }
+}
+

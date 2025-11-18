@@ -1,0 +1,38 @@
+#
+# Open5GS UPF Configuration
+# User Plane Function
+#
+
+logger:
+  file: /var/log/open5gs/upf.log
+
+upf:
+  sbi:
+    - addr: 127.0.0.7
+      port: 7777
+  pfcp:
+    - addr: 127.0.0.7
+  gtpu:
+    - addr: 127.0.0.7
+  pid: /var/run/open5gs/upf.pid
+
+session:
+  - addr: 10.45.0.1/16
+
+nrf:
+  sbi:
+    - addr: 127.0.0.10
+      port: 7777
+
+parameter:
+  max: 1024
+  session: 10000
+
+max:
+  session: 10000
+
+pid: /var/run/open5gs/upf.pid
+
+
+
+

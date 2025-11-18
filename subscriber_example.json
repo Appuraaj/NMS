@@ -1,0 +1,21 @@
+{
+  "open5gs-config:subscriber": {
+    "imsi": "001010000000001",
+    "msisdn": "1234567890",
+    "key": "465B5CE8B199B49FAA5F0A2EE238A6BC",
+    "opc": "E8ED289DEBA952E4283B54E88E6183CA",
+    "apn": "internet",
+    "ambr-uplink": 1000000000,
+    "ambr-downlink": 2000000000,
+    "slice-sst": 1,
+    "slice-sd": "000001",
+    "default-session-type": "IPv4",
+    "qos-profile": 9,
+    "session-ambr-uplink": 1000000000,
+    "session-ambr-downlink": 2000000000
+  }
+}
+
+
+
+

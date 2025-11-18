@@ -1,0 +1,40 @@
+#
+# UERANSIM gNodeB Configuration
+# 5G Base Station Simulator
+#
+
+mcc: '001'          # Mobile Country Code
+mnc: '01'           # Mobile Network Code
+
+nci: '0x000000010'  # gNB Cell Identity
+idLength: 32        # gNB ID length in bits
+
+linkIp: 127.0.0.2   # gNB's local IP address for RAN communication
+ngapIp: 127.0.0.2   # gNB's local IP address for NGAP
+gtpIp: 127.0.0.2    # gNB's local IP address for GTP-U
+
+# List of AMF information
+amfConfigs:
+  - address: 127.0.0.5
+    port: 38412
+
+# List of supported S-NSSAIs
+slices:
+  - sst: 1
+    sd: 0x000001
+
+# Network name
+networkName:
+  full: Open5GS
+  short: Open5GS
+
+# TX/RX gain (optional, for RF simulation)
+txGain: 80
+rxGain: 80
+
+# RF port (optional)
+# rfPort: 5000
+
+
+
+
